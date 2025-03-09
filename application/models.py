@@ -8,18 +8,18 @@ class User(db.Model, UserMixin):
     username = db.Column(db.String, unique = True, nullable = False)
     password = db.Column(db.String, nullable = False)
     full_name = db.Column(db.String, nullable = False)
-    DOB = db.Column(db.String, nullable = False)
+    dob = db.Column(db.String, nullable = False)
     fs_uniquifier = db.Column(db.String, unique = True, nullable = False) #Token generation for identification of the user. Bcz we are creating API's
     active = db.Column(db.Boolean, nullable = False) #For more admin functions, similar to block unblock or flagging 
     roles = db.relationship('Role', backref = "bearer", secondary = 'user_roles')
-    quiz = db.relationship('Quiz', backref = "bearer")
+    quiz = db.relationship('Quiz', backref = "users", secondary = 'user_quiz')
     score = db.relationship('Score', backref = "bearer")
-    Qualification = db.Column(db.String, nullable = True)
+    qualification = db.Column(db.String, nullable = True)
 
 class Role(db.Model, RoleMixin):
     id = db.Column(db.Integer, primary_key = True)
     name = db.Column(db.String, unique = True, nullable = False)
-    description = db.Column(db.String)
+    description = db.Column(db.Text)
     
 #many-to-many
 class UserRoles(db.Model): #flask sqlalchemy will convert this name into the table name as user_roles
@@ -27,15 +27,30 @@ class UserRoles(db.Model): #flask sqlalchemy will convert this name into the tab
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
     role_id = db.Column(db.Integer, db.ForeignKey('role.id'))
 
+class User_quiz(db.Model):
+    id = db.Column(db.Integer, primary_key = True)
+    quiz_id = db.Column(db.Integer, db.ForeignKey('quiz.id'))
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
+    attempted_status = db.Column(db.String, nullable = False, default = 'Pending')
+
+''''
+class User_Score(db.Model):
+    id = db.Column(db.Integer, primary_key = True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
+    score_id = db.Column(db.Integer, db.ForeignKey('score.id'))
+'''
+
 class Subject(db.Model):
     id = db.Column(db.Integer, primary_key = True)
     name = db.Column(db.String, unique = True, nullable = False)
     description = db.Column(db.String, nullable = True)
     chapter = db.relationship('Chapter', backref = "bearer")
+    quiz = db.relationship('Quiz', backref = "bearer")
 
 class Chapter(db.Model):
     id = db.Column(db.Integer, primary_key = True)
     subject_id = db.Column(db.Integer, db.ForeignKey('subject.id'))
+    quiz = db.relationship('Quiz', backref = "chapter_quiz")
     name = db.Column(db.String, unique = True, nullable = False)
     description = db.Column(db.String, nullable = True)
 
@@ -43,20 +58,18 @@ class Quiz(db.Model):
     id = db.Column(db.Integer, primary_key = True)
     chapter_id = db.Column(db.Integer, db.ForeignKey('chapter.id'))
     subject_id = db.Column(db.Integer, db.ForeignKey('subject.id'))
-    user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
+    user_id= db.Column(db.Integer, db.ForeignKey('user.id'))
     time_duration = db.Column(db.String, nullable = False)
     name = db.Column(db.String, unique = True, nullable = False)
     description = db.Column(db.String, nullable = True)
-    attempted_status = db.Column(db.String, nullable = False, default = 'Pending')
-    visited_status = db.Column(db.String, nullable = False, default = 'Not Visited')
     remarks = db.Column(db.String, nullable = True)
     question = db.relationship('Question', backref = "bearer")
+    roles = db.Column(db.String, nullable=False, default="User")
 
 class Question(db.Model):
     id = db.Column(db.Integer, primary_key = True)
     quiz_id = db.Column(db.Integer, db.ForeignKey('quiz.id'))
     attempted_status = db.Column(db.String, nullable = False, default = 'Pending')
-    visited_status = db.Column(db.String, nullable = False, default = 'Not Visited')
     question_statement = db.Column(db.String, unique = True, nullable = False)
     option_1 = db. Column(db.Integer, unique = True)
     option_2 = db. Column(db.Integer, unique = True)
