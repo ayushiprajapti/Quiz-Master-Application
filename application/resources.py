@@ -1,7 +1,7 @@
 from flask_restful import Api, Resource, reqparse
 from .models import *
 from flask_security import auth_required, roles_required, roles_accepted, current_user
-
+from .utils import roles_list
 api = Api()
 
 #request body for admin
@@ -29,14 +29,6 @@ chapter_parser.add_argument('subject_id')
 subject_parser=reqparse.RequestParser()
 subject_parser.add_argument('name')
 subject_parser.add_argument('description')
-
-
-#Defined Roles
-def roles_list(roles):
-    role_list = []
-    for role in roles:
-        role_list.append(role.name)
-    return role_list
 
 #Quiz API
 class QuizAPI(Resource):

@@ -4,6 +4,7 @@ from .resources import roles_list
 from flask import current_app as app, jsonify, request,render_template
 from flask_security import auth_required, roles_required, current_user, roles_accepted,login_user
 from werkzeug.security import check_password_hash, generate_password_hash
+from .utils import roles_list
 
 #Main Page
 @app.route('/', methods = ['GET'])
@@ -32,8 +33,9 @@ def user_home():
         "email": user.email,
         "full_name": user.full_name,
         "qualification":user.qualification,
-        "dob" : user.dob
-        })
+        "dob" : user.dob,
+        "roles": roles_list(user.roles)
+    })
 
 #Admin User Login
 @app.route('/api/login', methods=['POST'])
@@ -52,7 +54,8 @@ def user_login():
             return jsonify({
                 "id": user.id,
                 "username": user.username,
-                "auth-token":user.get_auth_token()                                        
+                "auth-token":user.get_auth_token(),
+                "roles": roles_list(user.roles)                                        
             })
         else:
             return jsonify({
