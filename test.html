@@ -1,0 +1,71 @@
+<div class="row border">
+<div class = "col" style="height: 650px;">
+    <div class="border mx-auto mt-5" style="height: 400px; width: 300px;">
+        Login Page
+    </div>
+</div>
+</div>
+
+#Login
+<div>
+    <h2>class="text-center">Login Form</h2>
+    <div>
+        <label for="email">Enter your email</label>
+        <input type="text" id="email" v-model="email"> 
+    </div>
+    <div>
+        <label for="pass">Enter your Password</label>
+        <input type="password" id="pass" v-model="password">
+    </div>
+    <div>
+        <button class="btn btn-primary" @click="loginUser">Login</button>
+    </div>
+</div>
+
+<div v-for="for s in subjects" class="card">
+    <div class="card-body">
+        <h5 class="card-title">{{s.name}}</h5>
+        <p class="card-text">{{s.description}}</p>
+        <a href="#" class="btn btn-primary">Check Chapters</a>
+    </div>
+</div>
+
+
+<div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input type="name" class="form-control" id="name" v-model="subjectData.name">
+</div>
+<div class="mb-3">
+    <label for="description" class="form-label">Description</label>
+    <textarea class="form-control" id="description" v-model="subjectData.description" rows="3"></textarea>
+</div>
+<div class="mb-3 text-end">
+    <button class="btn btn-primary"></button>
+</div>
+
+
+#UserQuiz 
+<table class="table">
+    <thead>
+      <tr>
+        <th scope="id">#</th>
+        <th scope="Quiz Name">Quiz Name</th>
+        <th scope="User Name">User Name</th>
+        <th scope="Attempted Status">Attempted Status</th>
+        <th scope="Remarks">Remarks</th>
+        <th scope="Score">Score</th>
+      </tr>
+    </thead>
+    <tbody>
+        {% for quiz in quizzes %}
+        <tr>
+            <th scope="row">{{ loop.index }}</th>
+            <td>{{ quiz.quiz_name }}</td>
+            <td>{{ quiz.user_name }}</td>
+            <td>{{ quiz.attempted_status }}</td>
+            <td>{{ quiz.remarks }}</td>
+            <td>{{ quiz.score }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

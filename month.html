@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name = "viewport" content="width=device-width,initial-scale=1.0"/>
+    <title>Monthly Quiz Activity Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <img src = "static/quizmaster.png" alt="Quiz Master Logo" style="max-width: 100%; height: auto;">
+        </div>
+        <div class="row">
+            <h1 class = "text-center mt-2">Quiz Details</h1>
+            <p class = "fs-3">Hello {{data['username']}}</p>
+            <p><strong>Total Quizzes Taken:</strong> {{ data['quizzes']|length }}</p>
+        </div>
+        <div class="row">
+            <table class="table table-striped mx-2">
+                <thead>
+                    <tr>
+                        <th scope ='col'>Sr No</th>
+                        <th scope ='col'>Quiz Name</th>
+                        <th scope ='col'>User Name</th>
+                        <th scope ='col'>Attempted Status</th>
+                        <th scope ='col'>Description</th>
+                        <th scope ='col'>Time Duration</th>
+                        <th scope ='col'>Remarks</th>
+                        <th scope ='col'>Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for q in data['quizzes']%}
+                    <tr>
+                        <th scope = "row">{{loop.index}}</th>
+                        <td>{{q['quiz_name']}}</td>
+                        <td>{{q['user_name']}}</td>
+                        <td>{{q['attempted_status']}}</td>
+                        <td>{{q['quiz_description']}}</td>
+                        <td>{{q['quiz_time']}}</td>
+                        <td>{{q['remarks']}}</td>
+                        <td>{{q['score']}}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <p class ="fs-5">
+                All The Best For Next Quizzes!
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+        
+
+        

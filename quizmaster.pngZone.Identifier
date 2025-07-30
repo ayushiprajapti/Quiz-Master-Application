@@ -1,0 +1,4 @@
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=https://cloudconvert.com/
+HostUrl=https://eu-central.storage.cloudconvert.com/tasks/446c6545-7f8d-479f-9872-5c5e7583293c/quizmaster.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=cloudconvert-production%2F20250312%2Ffra%2Fs3%2Faws4_request&X-Amz-Date=20250312T045723Z&X-Amz-Expires=86400&X-Amz-Signature=c2dc774df0c5e5d184cbfdd31380a7d914c2f6dd968a1860d128d969cc6faa18&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22quizmaster.png%22&response-content-type=image%2Fpng&x-id=GetObject
